@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UniConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>UniConnect</h2>
+        <button onclick="loadEvents()">📅 Events</button>
+        <button onclick="loadNotes()">📄 Notes</button>
+        <button onclick="logout()">🚪 Logout</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <h1 id="title">Dashboard</h1>
+
+        <div id="adminPanel">
+            <input id="event" placeholder="Add event">
+            <button onclick="addEvent()">Add</button>
+        </div>
+
+        <ul id="list"></ul>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

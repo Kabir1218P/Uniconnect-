@@ -1,0 +1,41 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 220px;
+    background: #2f3136;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar button {
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    background: #40444b;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.main {
+    flex: 1;
+    background: #36393f;
+    color: white;
+    padding: 20px;
+}
+
+input {
+    padding: 10px;
+}
+
+button {
+    border-radius: 5px;
+}
