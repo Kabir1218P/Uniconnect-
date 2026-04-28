@@ -1,35 +1,97 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>UniConnect</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniConnect | Dashboard</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>UniConnect</h2>
+      <p id="roleLabel" class="muted"></p>
+      <button onclick="showSection('profileSection')">Profile</button>
+      <button onclick="showSection('discussionSection')">Discussions</button>
+      <button onclick="showSection('broadcastSection')">Broadcasts</button>
+      <button onclick="showSection('assignmentSection')">Assignments</button>
+      <button onclick="logout()">Logout</button>
+    </aside>
 
-<div class="container">
-
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <h2>UniConnect</h2>
-        <button onclick="loadEvents()">📅 Events</button>
-        <button onclick="loadNotes()">📄 Notes</button>
-        <button onclick="logout()">🚪 Logout</button>
-    </div>
-
-    <!-- Main Content -->
-    <div class="main">
+    <main class="main">
+      <div class="topbar">
         <h1 id="title">Dashboard</h1>
+        <span class="chip">Workspace</span>
+      </div>
+      <p id="globalStatus" class="status"></p>
 
-        <div id="adminPanel">
-            <input id="event" placeholder="Add event">
-            <button onclick="addEvent()">Add</button>
+      <section id="profileSection">
+        <div class="card card-surface">
+          <h3>Profile Dashboard</h3>
+          <div class="profile-wrap">
+            <img id="profileAvatar" class="avatar" alt="Profile picture" />
+            <div class="profile-meta">
+              <p><strong id="profileName">-</strong></p>
+              <p class="muted">@<span id="profileUsername">-</span></p>
+              <p class="muted">Role: <span id="profileRole">-</span></p>
+            </div>
+          </div>
+          <input id="avatarFile" type="file" accept="image/*" />
+          <button class="btn btn-primary" onclick="uploadAvatar()">Upload Profile Picture</button>
+          <hr class="divider">
+          <input id="profileNameInput" placeholder="Full name">
+          <textarea id="profileBioInput" placeholder="Short bio"></textarea>
+          <button class="btn btn-primary" onclick="updateProfile()">Save Profile</button>
         </div>
+      </section>
 
-        <ul id="list"></ul>
-    </div>
+      <section id="discussionSection" style="display:none;">
+        <div class="card card-surface">
+          <h3>Create Topic</h3>
+          <input id="topicTitle" placeholder="Topic title">
+          <textarea id="topicDescription" placeholder="Short description"></textarea>
+          <button class="btn btn-primary" onclick="createTopic()">Create Topic</button>
+        </div>
+        <div class="card card-surface">
+          <h3>Topics</h3>
+          <div id="topics"></div>
+        </div>
+        <div class="card card-surface">
+          <h3>Discussion</h3>
+          <p id="selectedTopicLabel" class="muted">Select a topic to view discussion.</p>
+          <textarea id="discussionContent" placeholder="Write your message..."></textarea>
+          <button class="btn btn-primary" onclick="addDiscussion()">Post Message</button>
+          <div id="discussionPosts"></div>
+        </div>
+      </section>
 
-</div>
+      <section id="broadcastSection" style="display:none;">
+        <div id="broadcastAdminPanel" class="card card-surface">
+          <h3>Admin Broadcast</h3>
+          <input id="broadcastTitle" placeholder="Broadcast title">
+          <textarea id="broadcastMessage" placeholder="Broadcast message"></textarea>
+          <button class="btn btn-primary" onclick="createBroadcast()">Publish</button>
+        </div>
+        <div class="card card-surface">
+          <h3>Campus Broadcasts</h3>
+          <div id="broadcasts"></div>
+        </div>
+      </section>
 
-<script src="script.js"></script>
+      <section id="assignmentSection" style="display:none;">
+        <div class="card card-surface">
+          <h3>Upload Assignment</h3>
+          <input id="assignmentTitle" placeholder="Assignment title">
+          <input id="assignmentFile" type="file">
+          <button class="btn btn-primary" onclick="uploadAssignment()">Upload</button>
+        </div>
+        <div class="card card-surface">
+          <h3>Available Assignments</h3>
+          <div id="assignments"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
 </body>
 </html>

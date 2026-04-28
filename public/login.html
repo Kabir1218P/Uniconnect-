@@ -1,27 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniConnect | Login</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-     <h2>Signup</h2>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <p class="badge">Academic Collaboration</p>
+      <h1>UniConnect</h1>
+      <p class="subtitle">Secure campus network for discussions, broadcasts, and assignment workflows.</p>
+    </section>
 
-<input id="su_user" placeholder="Username">
-<input id="su_pass" type="password" placeholder="Password">
+    <section class="auth-card auth-card-pro">
+      <div class="auth-tabs">
+        <button id="tabLogin" class="tab active" onclick="switchAuthMode('login')">Login</button>
+        <button id="tabSignup" class="tab" onclick="switchAuthMode('signup')">Create Account</button>
+      </div>
 
-<select id="role">
-    <option value="student">Student</option>
-    <option value="admin">Admin</option>
-</select>
+      <div id="loginPanel" class="auth-panel">
+        <h2>Welcome back</h2>
+        <input id="li_user" placeholder="Username">
+        <input id="li_pass" type="password" placeholder="Password">
+        <button class="btn btn-primary w-full" onclick="login()">Login</button>
+        <p id="loginStatus" class="status"></p>
+      </div>
 
-<button onclick="signup()">Signup</button>
+      <div id="signupPanel" class="auth-panel" style="display:none;">
+        <h2>Create your account</h2>
+        <p class="muted small">Student account is open. Admin account needs invite code.</p>
+        <input id="su_name" placeholder="Full name">
+        <input id="su_user" placeholder="Username">
+        <input id="su_pass" type="password" placeholder="Password (min 8 chars)" minlength="8">
+        <select id="role">
+          <option value="student">Student</option>
+          <option value="admin">Admin</option>
+        </select>
+        <input id="adminCode" placeholder="Admin invite code (only for admin)" />
+        <button class="btn btn-primary w-full" onclick="signup()">Create Account</button>
+        <p id="signupStatus" class="status"></p>
+      </div>
 
-    <h2>Login</h2>
-    <input id="li_user" placeholder="Username">
-    <input id="li_pass" type="password" placeholder="Password">
-    <button onclick="login()">Login</button>
-    
+      <a class="link back-home" href="/">Back to home</a>
+    </section>
+  </main>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
